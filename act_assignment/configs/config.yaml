@@ -1,0 +1,42 @@
+# ACT Pick-and-Place Configuration
+
+environment:
+  name: "PandaPickAndPlace-v3"
+  max_episode_steps: 100
+  render_mode: "rgb_array"   # use "human" for live display
+  obs_dim: 25                # panda-gym observation dimension
+  action_dim: 4              # dx, dy, dz, gripper
+
+data_collection:
+  num_episodes: 50
+  save_path: "data/demonstrations.hdf5"
+  image_size: [84, 84]       # height, width for saved images
+  success_only: false        # set true to only save successful demos
+
+model:
+  chunk_size: 20             # k future actions predicted per step
+  d_model: 256               # transformer hidden dim
+  nhead: 8                   # attention heads
+  num_encoder_layers: 4      # CVAE encoder transformer layers
+  num_decoder_layers: 7      # action decoder transformer layers
+  latent_dim: 32             # CVAE latent space dimension
+  dropout: 0.1
+
+training:
+  num_epochs: 1000
+  batch_size: 64
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  kl_weight: 10.0            # beta coefficient for KL loss
+  l1_weight: 1.0             # weight for L1 action loss
+  checkpoint_dir: "checkpoints"
+  log_dir: "runs"
+  save_every: 50             # save checkpoint every N epochs
+  seed: 42
+
+evaluation:
+  num_episodes: 50
+  checkpoint: "checkpoints/best.pt"
+  video_path: "results/evaluation.mp4"
+  fps: 30
+  success_threshold: 0.05    # 5 cm
