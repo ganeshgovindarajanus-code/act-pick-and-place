@@ -1,0 +1,5 @@
+checkpoints/epoch_*.pt
+checkpoints/last.pt
+data/
+src/__pycache__/
+*.pyc
